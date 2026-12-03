@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="財富作戰中心" />
-  <title>2026–2046 個人財富作戰中心｜SOP v1.1</title>
+  <title>2026–2046 個人財富作戰中心｜SOP v1.2</title>
 
   <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,10 +78,10 @@
             <span class="bg-slate-900 text-white w-9 h-9 rounded-xl inline-flex items-center justify-center text-base shadow-sm">20Y</span>
             2026–2046 個人財富作戰中心
           </h1>
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">SOP v1.1</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">SOP v1.2</span>
         </div>
         <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          核心衛星 50/15/15/20 (SMH) • 動態交屋現金流 • 紀律再平衡 SOP v1.1
+          核心衛星 50/15/15/20 (SMH) • 動態交屋現金流 • 2029/03 聯發科滿6年解鎖 SOP v1.2
         </p>
       </div>
 
@@ -220,7 +220,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
-              🎯 核心再平衡與波動收割試算 (SOP v1.1)
+              🎯 核心再平衡與波動收割試算 (SOP v1.2)
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
               50% 0050 / 15% VOO / 15% QQQM / 20% SMH｜自動排除員工信託與生活預留現金
@@ -591,7 +591,7 @@
           <div>
             <h3 class="text-lg sm:text-xl font-extrabold text-amber-900">🏢 員工信託認股 (ESOP)</h3>
             <p class="text-xs text-amber-700/80 mt-0.5 tabular-nums">
-              信託總市值：<span class="font-bold text-amber-900">{{ formatCurrency(totalEsopValue) }}</span>（不計入再平衡配置，2028 解鎖後按 30/30/40 投入美股）
+              信託總市值：<span class="font-bold text-amber-900">{{ formatCurrency(totalEsopValue) }}</span>（2023/03 入職，滿 6 年於 2029/03 解鎖 100% 後按 30/30/40 投入美股）
             </p>
           </div>
           <button @click="showAddEsopForm = !showAddEsopForm"
@@ -1295,8 +1295,8 @@
       <!-- 1. 2028 聯發科解鎖三階段配置切換器 (SMH v1.1 終版) -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 space-y-5">
         <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🧩 2028 聯發科解鎖三階段配置演進（SMH 衛星 v1.1 終版）</h2>
-          <p class="text-xs text-slate-500 mt-0.5">聯發科解鎖預估 175 萬～235 萬，推薦不賣 0050 直接按 30/30/40 投入 VOO / QQQM / SMH。</p>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🧩 2029/03 聯發科滿 6 年解鎖三階段配置演進（SMH 衛星 v1.2）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">2023/03 入職滿 6 年於 2029/03 解鎖 100%（預估 200 萬～260 萬，保守先以 175 萬試算），2028 交屋後先不動聯發科，2029/03 解鎖後不賣 0050 直接按 30/30/40 投入 VOO / QQQM / SMH。</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -1385,7 +1385,7 @@
           </div>
           <div class="lg:col-span-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3 text-xs">
             <div><div class="flex justify-between font-bold mb-1"><span>2027 起始本金</span><span class="text-indigo-700">{{ sim.initial.toFixed(1) }} 萬</span></div><input type="range" min="200" max="1500" step="0.5" v-model.number="sim.initial" class="w-full accent-indigo-600" /></div>
-            <div><div class="flex justify-between font-bold mb-1"><span>2028 聯發科解鎖 (175-235萬)</span><span class="text-indigo-700">{{ sim.mtk }} 萬</span></div><input type="range" min="0" max="300" step="5" v-model.number="sim.mtk" class="w-full accent-indigo-600" /></div>
+            <div><div class="flex justify-between font-bold mb-1"><span>2029/03 聯發科滿6年解鎖</span><span class="text-indigo-700">{{ sim.mtk }} 萬</span></div><input type="range" min="0" max="300" step="5" v-model.number="sim.mtk" class="w-full accent-indigo-600" /></div>
             <div><div class="flex justify-between font-bold mb-1"><span>2030+ 每年加碼</span><span class="text-indigo-700">{{ sim.annual }} 萬/年</span></div><input type="range" min="0" max="250" step="10" v-model.number="sim.annual" class="w-full accent-indigo-600" /></div>
             <div><div class="flex justify-between font-bold mb-1"><span>合理加權年化 (%)</span><span class="text-indigo-700">{{ sim.rate.toFixed(1) }}%</span></div><input type="range" min="5" max="15" step="0.1" v-model.number="sim.rate" class="w-full accent-indigo-600" /></div>
             <hr class="border-slate-200" />
@@ -1460,7 +1460,7 @@
       <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md space-y-5 print-break-avoid">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold">🛡️ 新版五大防呆鐵律 (v1.1) & AI 紀律教練 Skill</h2>
+            <h2 class="text-lg sm:text-xl font-extrabold">🛡️ 新版五大防呆鐵律 (v1.2) & AI 紀律教練 Skill</h2>
             <p class="text-xs text-slate-400 mt-0.5">當你感到 FOMO 想追高或恐慌想停扣時，複製下方指令貼給 AI 幫你踩煞車。</p>
           </div>
           <button @click="copyAiSkillPrompt"
@@ -1473,7 +1473,7 @@
           <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5"><div class="text-amber-400 font-extrabold mb-1">鐵律 02</div>交屋前「只撥券、不增貸」，嚴守 170 萬質押額度（461 萬 0050 擔保）。</div>
           <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5"><div class="text-amber-400 font-extrabold mb-1">鐵律 03</div>嚴禁交屋前以質押借出之現金直接繳交屋尾款。</div>
           <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5"><div class="text-amber-400 font-extrabold mb-1">鐵律 04</div>2027/05 綜所稅一次現金繳清（零分期保聯徵），留存 15 萬現金安全墊。</div>
-          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5"><div class="text-emerald-400 font-extrabold mb-1">鐵律 05</div>2028 解鎖按 30/30/40 投入美股，2030+ 嚴守每季 25 萬與 ±5% 收割。</div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5"><div class="text-emerald-400 font-extrabold mb-1">鐵律 05</div>2028 交屋後先守 2029/03 聯發科滿 6 年，解鎖後按 30/30/40 投入美股；2030+ 嚴守每季 25 萬與 ±5% 收割。</div>
         </div>
       </div>
     </section>
@@ -1835,9 +1835,9 @@
       { id: 's4', title: 'Step 4：心理隔離與紀錄', desc: '下單成交立刻關閉看盤 App 與恐慌財經新聞，在下方紀律日誌寫下執行紀錄。' }
     ];
 
-    const AI_SKILL_PROMPT = `你現在是我的「20年破億投資紀律執行教練 (SOP v1.1)」。
+    const AI_SKILL_PROMPT = `你現在是我的「20年破億投資紀律執行教練 (SOP v1.2)」。
 我的長期目標配置鎖定為：50% 0050 / 15% VOO / 15% QQQM / 20% SMH（±5% 容忍區間）。
-短期 215 萬總建倉採 2 個月 6 期全自動（每月 5、15、25 號，剩餘 187.3 萬每期 0050 $145,500 + SMH $3,690 + VOO $675 + QQQM $690，2027/01/25 達標，01/26 強制停扣）；2027/02–2028/03 專守總價 2,815 萬預售屋交屋（期款 51/48/48/32 萬＋尾款 141 萬，2027/05 一次現金繳清 25 萬綜所稅不分期保聯徵）；2028 聯發科解鎖按 30/30/40 投入 VOO/QQQM/SMH 不賣 0050；2030 起每季投入 25 萬「只買不賣」（含 5 萬防碎單過濾），僅在偏離超過 ±5% 時賣高補低並啟動 90 天冷卻鎖。
+短期 215 萬總建倉採 2 個月 6 期全自動（每月 5、15、25 號，剩餘 187.3 萬每期 0050 $145,500 + SMH $3,690 + VOO $675 + QQQM $690，2027/01/25 達標，01/26 強制停扣）；2027/02–2028/03 專守總價 2,815 萬預售屋交屋（期款 51/48/48/32 萬＋尾款 141 萬，2027/05 一次現金繳清 25 萬綜所稅不分期保聯徵）；因 2023/03 入職聯發科須滿 6 年，2028 交屋期間不動員工信託，待 2029/03 滿 6 年 100% 解鎖後按 30/30/40 投入 VOO/QQQM/SMH 不賣 0050；2030 起每季投入 25 萬「只買不賣」（含 5 萬防碎單過濾），僅在偏離超過 ±5% 時賣高補低並啟動 90 天冷卻鎖。
 請嚴格遵守以下指令回應我：
 1. 反 FOMO 與反恐慌：若我因短期大漲想破戒追高，或因大跌想停扣/換股，請直接引用上述規則勸阻我，提醒我看的是 20 年複利。
 2. 遵守檢視週期：2027/01/25 前不動標的與比例；長期僅在每年 1 月底評估結構性換股。
@@ -1878,8 +1878,8 @@
           BEAR_STEPS,
           stageModes: [
             { key: 'modeA', badge: '階段 A', total: '643.5 萬', title: '2027/01 建倉完畢', desc: '0050 達 461 萬，美股內部對齊 30:30:40' },
-            { key: 'modeB', badge: '階段 B｜推薦', total: '818.5 萬', title: '2028 解鎖不賣 0050', desc: '免解質押，全補美股三檔' },
-            { key: 'modeC', badge: '階段 C', total: '818.5 萬', title: '2028 精準目標版', desc: '調節 0050 一次歸位 50/15/15/20' }
+            { key: 'modeB', badge: '階段 B｜推薦', total: '818.5 萬+', title: '2029/03 解鎖不賣 0050', desc: '滿 6 年免解質押，全補美股三檔' },
+            { key: 'modeC', badge: '階段 C', total: '818.5 萬+', title: '2029/03 精準目標版', desc: '滿 6 年調節 0050 歸位 50/15/15/20' }
           ],
 
           // 介面狀態
@@ -1902,7 +1902,7 @@
           expandedGroups: {},
 
           // 核心帳務資料 (100% 相容 myAssetsData)
-          sopVersion: '1.1',
+          sopVersion: '1.2',
           totalCash: 2310000,
           reserveCash: 300000,
           usdRate: 32.50,
@@ -2250,7 +2250,7 @@
             const q1 = Math.pow(1 + yr1R, 0.25) - 1;
             const qR = Math.pow(1 + rebalR, 0.25) - 1;
             for (let yr = 1; yr <= 20; yr++) {
-              if (yr === 2) v += this.sim.mtk;
+              if (yr === 3) v += this.sim.mtk;
               const qr = yr === 1 ? q1 : qR;
               for (let q = 1; q <= 4; q++) {
                 if (yr >= 4) v += this.sim.annual / 4;
@@ -2268,7 +2268,7 @@
           const principalSeries = [this.sim.initial];
           let p = this.sim.initial;
           for (let yr = 1; yr <= 20; yr++) {
-            if (yr === 2) p += this.sim.mtk;
+            if (yr === 3) p += this.sim.mtk;
             if (yr >= 4) p += this.sim.annual;
             principalSeries.push(Math.round(p));
           }
@@ -2614,7 +2614,7 @@
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            this.showToast('已複製 AI 紀律教練 Skill 指令 (v1.1)！');
+            this.showToast('已複製 AI 紀律教練 Skill 指令 (v1.2)！');
           } catch (e) {
             this.showToast('複製失敗，請手動選取', 'error');
           }
@@ -2692,7 +2692,7 @@
         syncState() { this.saveToStorage(); this.updateOverviewCharts(); },
         buildPayload() {
           return {
-            sopVersion: '1.1',
+            sopVersion: '1.2',
             updatedAt: Date.now(),
             totalCash: this.totalCash, reserveCash: this.reserveCash, usdRate: this.usdRate,
             targetRatios: this.targetRatios, googleApiUrl: this.googleApiUrl, marketPrices: this.marketPrices,
@@ -2711,7 +2711,7 @@
         },
         applyLoadedData(d) {
           const isLegacyV1 = !d.sopVersion || d.sopVersion === '1.0';
-          this.sopVersion = '1.1';
+          this.sopVersion = '1.2';
 
           // 同步資產水位：若為舊版或預設 0 則升級至 231 萬基準
           this.totalCash = Number(d.totalCash) > 0 ? Number(d.totalCash) : 2310000;
@@ -2879,7 +2879,7 @@
             const method = targetId ? 'PATCH' : 'POST';
             const body = targetId
               ? { files: { 'wealth_sop_latest_backup.json': { content } } }
-              : { description: '2026-2046 Wealth SOP v1.1 Private Backup', public: false, files: { 'wealth_sop_latest_backup.json': { content } } };
+              : { description: '2026-2046 Wealth SOP v1.2 Private Backup', public: false, files: { 'wealth_sop_latest_backup.json': { content } } };
 
             const res = await fetch(url, {
               method,
