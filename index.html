@@ -1585,6 +1585,7 @@
               </button>
             </div>
             <input :type="showGithubToken ? 'text' : 'password'" v-model.trim="githubToken"
+                   @change="onGithubTokenEntered"
                    placeholder="貼上你的 GitHub Token（僅存於本機瀏覽器，不會上傳）"
                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-base sm:text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white" />
           </div>
@@ -1607,6 +1608,12 @@
             ⬇️ 立即從 Gist 拉取還原
           </button>
         </div>
+        <p v-if="gistErrorMsg" class="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          ⚠️ {{ gistErrorMsg }}
+        </p>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          📱 <strong>iPhone 提醒：</strong>「Safari 網頁」與「加入主畫面的 App」儲存空間彼此獨立，請在<strong>你實際開啟的那一個</strong>貼上 Token，貼上後會自動拉取雲端最新紀錄。
+        </p>
       </div>
     </section>
 
@@ -1905,6 +1912,7 @@
           gistAutoSync: true,
           gistSyncState: 'idle',
           gistLastSyncTime: '',
+          gistErrorMsg: '',
           showGithubToken: false,
           isPullingGist: false,
           marketPrices: {},
@@ -2315,6 +2323,8 @@
         if (this.githubToken && this.gistAutoSync) {
           this.pullFromGist(true);
         }
+        document.addEventListener('visibilitychange', this.handleAppVisibility);
+        window.addEventListener('pageshow', this.handleAppVisibility);
         if (this.googleApiUrl) {
           this.fetchStockPrices();
           autoUpdateTimer = setInterval(() => this.fetchStockPrices(), 300000);
@@ -2322,6 +2332,8 @@
       },
       unmounted() {
         if (autoUpdateTimer) clearInterval(autoUpdateTimer);
+        document.removeEventListener('visibilitychange', this.handleAppVisibility);
+        window.removeEventListener('pageshow', this.handleAppVisibility);
       },
       methods: {
         switchTab(id) {
@@ -2818,6 +2830,17 @@
             }
           } catch (e) {}
         },
+        onGithubTokenEntered() {
+          this.saveGistConfig();
+          if (this.githubToken && this.githubToken.length >= 20) {
+            this.pullFromGist(false);
+          }
+        },
+        handleAppVisibility() {
+          if (document.visibilityState === 'visible' && this.githubToken && this.gistAutoSync && this.gistSyncState !== 'syncing') {
+            this.pullFromGist(true);
+          }
+        },
         scheduleGistAutoSync() {
           if (this.isPullingGist || !this.githubToken || !this.gistAutoSync) return;
           if (gistSyncTimer) clearTimeout(gistSyncTimer);
@@ -2826,13 +2849,14 @@
           }, 2500);
         },
         async findExistingBackupGist() {
-          const res = await fetch('https://api.github.com/gists?per_page=30', {
+          const res = await fetch(`https://api.github.com/gists?per_page=30&_t=${Date.now()}`, {
+            cache: 'no-store',
             headers: {
               'Authorization': `Bearer ${this.githubToken}`,
               'Accept': 'application/vnd.github+json'
             }
           });
-          if (!res.ok) throw new Error(`GitHub API 錯誤 (${res.status})`);
+          if (!res.ok) throw new Error(res.status === 401 ? 'Token 無效或已過期 (401)' : `GitHub API 錯誤 (${res.status})`);
           const list = await res.json();
           const found = list.find(g => g.files && g.files['wealth_sop_latest_backup.json']);
           return found ? found.id : '';
@@ -2843,6 +2867,7 @@
             return;
           }
           this.gistSyncState = 'syncing';
+          this.gistErrorMsg = '';
           try {
             let targetId = this.githubGistId;
             if (!targetId) {
@@ -2858,6 +2883,7 @@
 
             const res = await fetch(url, {
               method,
+              cache: 'no-store',
               headers: {
                 'Authorization': `Bearer ${this.githubToken}`,
                 'Accept': 'application/vnd.github+json',
@@ -2865,7 +2891,7 @@
               },
               body: JSON.stringify(body)
             });
-            if (!res.ok) throw new Error(`上傳失敗 (${res.status})`);
+            if (!res.ok) throw new Error(res.status === 404 ? '上傳失敗 (404)：請確認申請 Token 時有勾選「gist」權限' : `上傳失敗 (${res.status})`);
             const data = await res.json();
             if (data.id && this.githubGistId !== data.id) {
               this.githubGistId = data.id;
@@ -2876,7 +2902,8 @@
             if (!isAuto) this.showToast('已上傳並覆蓋 Private Gist 最新紀錄！');
           } catch (e) {
             this.gistSyncState = 'error';
-            if (!isAuto) this.showToast(e.message || 'Gist 上傳失敗，請檢查 Token 權限', 'error');
+            this.gistErrorMsg = e.message || 'Gist 上傳失敗，請檢查 Token 權限';
+            if (!isAuto) this.showToast(this.gistErrorMsg, 'error');
           }
         },
         async pullFromGist(isSilent = false) {
@@ -2885,6 +2912,7 @@
             return;
           }
           this.gistSyncState = 'syncing';
+          this.gistErrorMsg = '';
           try {
             let targetId = this.githubGistId;
             if (!targetId) {
@@ -2896,13 +2924,14 @@
               if (!isSilent) this.showToast('雲端尚未建立備份，請先按「立即上傳覆蓋 Gist」', 'info');
               return;
             }
-            const res = await fetch(`https://api.github.com/gists/${targetId}`, {
+            const res = await fetch(`https://api.github.com/gists/${targetId}?_t=${Date.now()}`, {
+              cache: 'no-store',
               headers: {
                 'Authorization': `Bearer ${this.githubToken}`,
                 'Accept': 'application/vnd.github+json'
               }
             });
-            if (!res.ok) throw new Error(`讀取失敗 (${res.status})`);
+            if (!res.ok) throw new Error(res.status === 401 ? 'Token 無效或已過期 (401)' : `讀取失敗 (${res.status})`);
             const data = await res.json();
             const fileObj = data.files && data.files['wealth_sop_latest_backup.json'];
             if (!fileObj || !fileObj.content) throw new Error('Gist 內找不到備份檔');
@@ -2935,7 +2964,8 @@
           } catch (e) {
             this.isPullingGist = false;
             this.gistSyncState = 'error';
-            if (!isSilent) this.showToast(e.message || 'Gist 拉取失敗', 'error');
+            this.gistErrorMsg = e.message || 'Gist 拉取失敗';
+            if (!isSilent) this.showToast(this.gistErrorMsg, 'error');
           }
         },
 
