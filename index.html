@@ -45,9 +45,179 @@
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
     .safe-top { padding-top: env(safe-area-inset-top); }
 
+    /* ==================== 極致科技感黑曜石翠綠金融 UI (Obsidian Emerald Fintech Pro) ==================== */
+    :root {
+      --bg-obsidian: #050807;
+      --surface-card: #0c1311;
+      --surface-elevated: #111c19;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-emerald: rgba(16, 185, 129, 0.28);
+    }
+
+    body {
+      background-color: #050807 !important;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% -5%, rgba(16, 185, 129, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 40% at 88% 8%, rgba(6, 182, 212, 0.10) 0%, transparent 55%),
+        linear-gradient(rgba(16, 185, 129, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.025) 1px, transparent 1px) !important;
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px !important;
+      background-attachment: fixed !important;
+      color: #e2e8f0 !important;
+    }
+
+    /* 主卡片：深邃黑曜石玻璃擬態 */
+    #app .bg-white {
+      background: linear-gradient(160deg, rgba(17, 26, 24, 0.94) 0%, rgba(10, 15, 14, 0.98) 100%) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(16, 185, 129, 0.20) !important;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.05) !important;
+    }
+    #app .bg-white\/95 {
+      background: rgba(8, 13, 12, 0.94) !important;
+      border-color: rgba(16, 185, 129, 0.28) !important;
+    }
+
+    /* 次級區塊 / 表格列 / 進度條底槽 */
+    #app .bg-slate-50, #app .bg-slate-50\/70, #app .bg-slate-50\/80,
+    #app .bg-slate-100, #app .bg-slate-100\/70, #app .bg-slate-100\/80 {
+      background-color: rgba(18, 28, 26, 0.85) !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
+    }
+    #app .bg-slate-200 {
+      background-color: rgba(30, 41, 59, 0.85) !important;
+      color: #cbd5e1 !important;
+    }
+
+    /* 徹底覆寫所有淺色語意背景 (50 / 100 / 200) 為高對比深色科技透光底色 */
+    #app .bg-emerald-50, #app .bg-emerald-50\/40, #app .bg-emerald-50\/50, #app .bg-emerald-50\/60, #app .bg-emerald-50\/70,
+    #app .bg-emerald-100, #app .bg-emerald-200\/80 {
+      background-color: rgba(16, 185, 129, 0.15) !important;
+      border-color: rgba(16, 185, 129, 0.42) !important;
+    }
+    #app .bg-indigo-50, #app .bg-indigo-50\/40, #app .bg-indigo-50\/70, #app .bg-indigo-50\/80,
+    #app .bg-indigo-100 {
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(16, 185, 129, 0.38) !important;
+    }
+    #app .bg-rose-50, #app .bg-rose-50\/30, #app .bg-rose-50\/60, #app .bg-rose-50\/70,
+    #app .bg-rose-100 {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+      border-color: rgba(244, 63, 94, 0.48) !important;
+    }
+    #app .bg-blue-50, #app .bg-blue-50\/70, #app .bg-blue-100,
+    #app .bg-sky-50, #app .bg-sky-50\/60, #app .bg-sky-50\/70, #app .bg-sky-100 {
+      background-color: rgba(14, 165, 233, 0.16) !important;
+      border-color: rgba(56, 189, 248, 0.45) !important;
+    }
+    #app .bg-amber-50, #app .bg-amber-50\/40, #app .bg-amber-50\/60, #app .bg-amber-50\/70,
+    #app .bg-amber-100, #app .bg-orange-50\/70 {
+      background-color: rgba(245, 158, 11, 0.15) !important;
+      border-color: rgba(251, 191, 36, 0.42) !important;
+    }
+    #app .bg-violet-50, #app .bg-violet-50\/70,
+    #app .bg-purple-50, #app .bg-purple-50\/40, #app .bg-purple-50\/70, #app .bg-purple-100 {
+      background-color: rgba(139, 92, 246, 0.16) !important;
+      border-color: rgba(167, 139, 250, 0.42) !important;
+    }
+
+    /* 高對比文字色階（確保在深色底上極度清晰銳利） */
+    #app .text-slate-900, #app .text-slate-800 { color: #f8fafc !important; }
+    #app .text-slate-700, #app .text-slate-600 { color: #cbd5e1 !important; }
+    #app .text-slate-500, #app .text-slate-400 { color: #94a3b8 !important; }
+
+    #app .text-indigo-900, #app .text-indigo-800, #app .text-indigo-700, #app .text-indigo-600 { color: #6ee7b7 !important; }
+    #app .text-emerald-950, #app .text-emerald-900, #app .text-emerald-800, #app .text-emerald-700, #app .text-emerald-600 { color: #34d399 !important; }
+    #app .text-amber-950, #app .text-amber-900, #app .text-amber-800, #app .text-amber-700 { color: #fcd34d !important; }
+    #app .text-rose-900, #app .text-rose-800, #app .text-rose-700, #app .text-rose-600, #app .text-rose-500 { color: #fda4af !important; }
+    #app .text-blue-700, #app .text-sky-800, #app .text-sky-700, #app .text-sky-600 { color: #7dd3fc !important; }
+    #app .text-violet-800, #app .text-violet-700, #app .text-purple-900, #app .text-purple-700 { color: #c4b5fd !important; }
+    #app .text-orange-600 { color: #fdba74 !important; }
+    #app .text-teal-700 { color: #5eead4 !important; }
+
+    /* 修正實心深色背景上白字被覆蓋的問題 */
+    #app .bg-rose-600, #app .bg-rose-500, #app .bg-blue-500, #app .bg-purple-500, #app .bg-purple-600, #app .bg-emerald-600, #app .bg-sky-500, #app .bg-amber-500, #app .bg-orange-500 {
+      color: #ffffff !important;
+    }
+    #app .bg-emerald-500 {
+      color: #04130e !important;
+    }
+
+    /* 邊框與分隔線精緻化 */
+    #app .border-slate-200, #app .border-slate-200\/80, #app .border-slate-100, #app .border-slate-300 {
+      border-color: rgba(148, 163, 184, 0.16) !important;
+    }
+    #app .border-indigo-100, #app .border-indigo-200, #app .border-indigo-300 {
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    #app .border-emerald-200, #app .border-emerald-300 {
+      border-color: rgba(16, 185, 129, 0.40) !important;
+    }
+    #app .border-rose-100, #app .border-rose-200, #app .border-rose-300, #app .border-rose-400 {
+      border-color: rgba(244, 63, 94, 0.45) !important;
+    }
+    #app .border-blue-200, #app .border-sky-200 {
+      border-color: rgba(56, 189, 248, 0.42) !important;
+    }
+    #app .border-amber-100, #app .border-amber-200, #app .border-amber-200\/80, #app .border-amber-300 {
+      border-color: rgba(251, 191, 36, 0.38) !important;
+    }
+    #app .border-violet-200, #app .border-violet-300, #app .border-purple-100 {
+      border-color: rgba(167, 139, 250, 0.38) !important;
+    }
+    #app .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+    #app .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+    #app .divide-amber-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: rgba(148, 163, 184, 0.12) !important;
+    }
+
+    /* 表單輸入框與下拉選單 */
+    #app input[type="text"],
+    #app input[type="number"],
+    #app input[type="password"],
+    #app input[type="date"],
+    #app select {
+      background-color: rgba(7, 12, 11, 0.92) !important;
+      color: #f8fafc !important;
+      border-color: rgba(16, 185, 129, 0.32) !important;
+    }
+    #app input:focus, #app select:focus {
+      border-color: #10b981 !important;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25) !important;
+    }
+
+    /* 主要操作按鈕：電光翠綠霓虹質感 */
+    #app .bg-indigo-600 {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #04130e !important;
+      font-weight: 800 !important;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32) !important;
+    }
+    #app .bg-indigo-600:hover {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%) !important;
+    }
+    #app .bg-slate-900 {
+      background: linear-gradient(135deg, #11221d 0%, #091210 100%) !important;
+      border: 1px solid rgba(16, 185, 129, 0.35) !important;
+      color: #f1f5f9 !important;
+    }
+    #app tr:hover {
+      background-color: rgba(16, 185, 129, 0.06) !important;
+    }
+
+    /* 整戶維持率專屬高質感深色科技橫幅 */
+    .maintenance-banner {
+      background: linear-gradient(135deg, rgba(14, 27, 24, 0.96) 0%, rgba(11, 20, 28, 0.96) 55%, rgba(22, 16, 24, 0.96) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.35) !important;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+
     /* 列印 / 匯出 PDF 優化 */
     @media print {
       body { background: #ffffff !important; color: #0f172a !important; padding-bottom: 0 !important; }
+      #app .bg-white, .maintenance-banner { background: #ffffff !important; border-color: #e2e8f0 !important; box-shadow: none !important; }
+      #app .text-slate-900, #app .text-slate-800 { color: #0f172a !important; }
       .no-print { display: none !important; }
       .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
       .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
@@ -138,7 +308,7 @@
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
       <!-- 總資產 -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
         <div class="flex justify-between items-start gap-1">
           <h2 class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">總資產</h2>
           <span class="hidden sm:inline-block bg-blue-50 text-blue-700 text-[10px] px-2 py-0.5 rounded-full font-bold">投資+信託+現金</span>
@@ -149,7 +319,7 @@
 
       <!-- 總投資部位 -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-1 bg-indigo-500"></div>
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
         <div class="flex justify-between items-start gap-1">
           <h2 class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">總投資部位</h2>
           <span class="hidden sm:inline-block bg-indigo-50 text-indigo-700 text-[10px] px-2 py-0.5 rounded-full font-bold">不含信託</span>
@@ -160,7 +330,7 @@
 
       <!-- 總負債 -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-1 bg-rose-500"></div>
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-rose-400 to-transparent"></div>
         <div class="flex justify-between items-start gap-1">
           <h2 class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">總負債</h2>
           <span class="hidden sm:inline-block bg-rose-50 text-rose-700 text-[10px] px-2 py-0.5 rounded-full font-bold">質押+信貸</span>
@@ -171,7 +341,7 @@
 
       <!-- 淨資產 -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-teal-300 to-transparent"></div>
         <div class="flex justify-between items-start gap-1">
           <h2 class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">淨資產</h2>
           <span class="bg-emerald-50 text-emerald-700 text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full font-bold whitespace-nowrap">
@@ -183,33 +353,166 @@
       </div>
     </section>
 
-    <!-- ==================== 電腦版 6 分頁導覽列 (Desktop) ==================== -->
-    <nav class="no-print hidden md:flex bg-white rounded-2xl shadow-sm border border-slate-200/80 p-1.5 mb-6 gap-1 overflow-x-auto no-scrollbar">
+    <!-- ==================== 電腦版 6 分頁導覽列 (Desktop - 位於持股總市值區間漲跌幅上方) ==================== -->
+    <nav class="no-print hidden md:flex bg-white rounded-2xl shadow-sm border border-emerald-500/30 p-1.5 mb-5 gap-1 overflow-x-auto no-scrollbar">
       <button v-for="tab in tabs" :key="tab.id"
               @click="switchTab(tab.id)"
               class="flex-1 min-w-[120px] py-2.5 px-3 rounded-xl text-xs lg:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
-              :class="activeTab === tab.id ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'">
+              :class="activeTab === tab.id ? 'bg-emerald-500 text-slate-950 font-extrabold shadow-[0_0_16px_rgba(16,185,129,0.4)]' : 'text-slate-300 hover:bg-emerald-500/10 hover:text-emerald-300'">
         <span>{{ tab.icon }}</span>
         <span>{{ tab.label }}</span>
-        <span v-if="tab.badge" class="text-[10px] px-1.5 py-0.5 rounded-full"
-              :class="activeTab === tab.id ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'">
+        <span v-if="tab.badge" class="text-[10px] px-1.5 py-0.5 rounded-full font-bold"
+              :class="activeTab === tab.id ? 'bg-slate-950/25 text-slate-950' : 'bg-emerald-500/20 text-emerald-300'">
           {{ tab.badge }}
         </span>
       </button>
     </nav>
 
     <!-- ==================== 手機/iPhone 底部固定導覽列 (Mobile) ==================== -->
-    <nav class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)] safe-bottom">
+    <nav class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-emerald-500/30 shadow-[0_-4px_20px_rgba(0,0,0,0.6)] safe-bottom">
       <div class="grid grid-cols-6 gap-0.5 px-1 pt-1.5 pb-1">
         <button v-for="tab in tabs" :key="'m-'+tab.id"
                 @click="switchTab(tab.id)"
                 class="flex flex-col items-center justify-center py-1 rounded-xl transition cursor-pointer"
-                :class="activeTab === tab.id ? 'text-indigo-700 bg-indigo-50/80 font-extrabold' : 'text-slate-500 font-medium'">
+                :class="activeTab === tab.id ? 'text-emerald-400 bg-emerald-500/15 font-extrabold' : 'text-slate-400 font-medium'">
           <span class="text-lg leading-none">{{ tab.icon }}</span>
           <span class="text-[10px] mt-1 leading-tight truncate max-w-full px-0.5">{{ tab.shortLabel }}</span>
         </button>
       </div>
     </nav>
+
+    <!-- ==================== TradingView 風格多時段漲跌幅儀表板 & 各自一列核心圖表（僅在總覽與再平衡分頁顯示） ==================== -->
+    <section v-show="activeTab === 'overview'" class="mb-6 space-y-5">
+      <!-- 深色未來科技感 TradingView 區間績效條 -->
+      <div class="bg-[#0b1110]/95 text-white rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.7)] border border-emerald-500/30 p-4 sm:p-5 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-80"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-extrabold tracking-wide text-emerald-50">⚡ 持股總市值區間漲跌幅</span>
+            <span class="text-[11px] text-emerald-300/80 tabular-nums hidden sm:inline">基準現值：{{ formatCurrency(perfBaseValue) }}</span>
+          </div>
+          <div class="inline-flex rounded-xl bg-black/50 p-1 border border-emerald-500/25 text-[11px] font-bold">
+            <button type="button" @click="perfScope = 'all_stocks'"
+                    class="px-2.5 py-1 rounded-lg transition cursor-pointer"
+                    :class="perfScope === 'all_stocks' ? 'bg-emerald-500 text-slate-950 font-extrabold shadow-sm' : 'text-slate-400 hover:text-emerald-300'">
+              全部股票 (含信託)
+            </button>
+            <button type="button" @click="perfScope = 'invest_only'"
+                    class="px-2.5 py-1 rounded-lg transition cursor-pointer"
+                    :class="perfScope === 'invest_only' ? 'bg-emerald-500 text-slate-950 font-extrabold shadow-sm' : 'text-slate-400 hover:text-emerald-300'">
+              自主投資組合
+            </button>
+          </div>
+        </div>
+
+        <!-- 9 個時間區間卡片 (完全比照 TradingView 橫向佈局) -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 tabular-nums">
+          <button v-for="item in periodPerformance" :key="item.key"
+                  type="button"
+                  @click="selectedPerfRange = item.key"
+                  class="flex flex-col items-center justify-center py-2.5 px-2 rounded-xl transition cursor-pointer border"
+                  :class="selectedPerfRange === item.key ? 'bg-emerald-500/15 border-emerald-400/50 shadow-[inset_0_0_12px_rgba(16,185,129,0.18)]' : 'bg-white/[0.02] border-transparent hover:bg-emerald-500/10'">
+            <span class="text-xs font-medium text-slate-300 mb-1">{{ item.label }}</span>
+            <span class="text-sm sm:text-base font-bold tracking-tight"
+                  :class="item.pct === null ? 'text-slate-500' : (item.pct >= 0 ? 'text-[#10b981]' : 'text-[#fb7185]')">
+              {{ item.pct === null ? '--' : ((item.pct >= 0 ? '+' : '') + item.pct.toFixed(2) + '%') }}
+            </span>
+          </button>
+        </div>
+
+        <!-- 選中區間明細提示列 -->
+        <div v-if="activePerfDetail" class="mt-3 pt-2.5 border-t border-emerald-500/20 flex flex-wrap justify-between items-center gap-2 text-[11px] text-slate-400 tabular-nums">
+          <div>
+            <span>區間起點（{{ activePerfDetail.refDate }}）：</span>
+            <strong class="text-emerald-200">{{ activePerfDetail.refVal !== null ? formatCurrency(activePerfDetail.refVal) : '累積每日紀錄後自動計算' }}</strong>
+          </div>
+          <div v-if="activePerfDetail.diffVal !== null">
+            <span>區間損益變動：</span>
+            <strong :class="activePerfDetail.diffVal >= 0 ? 'text-[#10b981]' : 'text-[#fb7185]'">
+              {{ activePerfDetail.diffVal >= 0 ? '+' : '' }}{{ formatCurrency(activePerfDetail.diffVal) }}
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 1 列（獨立全寬）：每日持股總市值走勢 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              📉 每日持股總市值走勢
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">每日自動記錄</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">滑鼠移至折線上可顯示當日收盤總市值（開啟或更新報價自動寫入當日點位）</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" @click="recordDailyStockSnapshot(true)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 cursor-pointer">
+              🔄 更新今日點位
+            </button>
+          </div>
+        </div>
+        <div class="h-64 sm:h-72 w-full relative">
+          <canvas id="dailyStockChart"></canvas>
+          <div v-if="dailyStockHistory.length === 0" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
+            尚無每日持股紀錄，系統將於載入持股後自動建立今日點位
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 2 列（獨立全寬）：個股持股市值比例 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🥧 個股持股市值比例</h3>
+            <p class="text-xs text-slate-500 mt-0.5">自動合併「自主券商庫存」與「員工信託 (ESOP)」</p>
+          </div>
+          <span class="text-xs font-bold text-emerald-400 tabular-nums">合計持股市值：{{ formatCurrency(totalStockValue + totalEsopValue) }}</span>
+        </div>
+        <div class="h-64 sm:h-72 w-full flex justify-center items-center relative">
+          <canvas id="allocationChart"></canvas>
+          <div v-if="Object.keys(combinedAllocationData).length === 0" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
+            尚無持股資料
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 3 列（獨立全寬）：資產與負債走勢 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              📈 資產與負債走勢
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">每月底自動記錄</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">每月底自動結算並記錄淨資產、總資產與總負債歷史曲線</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap gap-3 text-xs font-bold">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-emerald-700">
+                <input type="checkbox" v-model="historyLines.netWorth" @change="updateOverviewCharts" class="rounded accent-emerald-600" /> 淨資產
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-blue-700">
+                <input type="checkbox" v-model="historyLines.totalAssets" @change="updateOverviewCharts" class="rounded accent-blue-600" /> 總資產
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-rose-600">
+                <input type="checkbox" v-model="historyLines.totalLiabilities" @change="updateOverviewCharts" class="rounded accent-rose-600" /> 總負債
+              </label>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" @click="confirmClearHistory" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">清空</button>
+              <button type="button" @click="recordHistory(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">📸 補記本月</button>
+            </div>
+          </div>
+        </div>
+        <div class="h-64 sm:h-72 w-full relative">
+          <canvas id="historyChart"></canvas>
+          <div v-if="history.length === 0" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
+            每月底將自動寫入淨資產快照（亦可按右上角「補記本月」立即建立首筆節點）
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ========================================================================= -->
     <!-- TAB 1: 📊 總覽與再平衡 (SOP v1.1) -->
@@ -326,13 +629,13 @@
                     </div>
                   </td>
                   <td class="p-3 text-center whitespace-nowrap">
-                    <span v-if="cat.deviation >= 5" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-200">
+                    <span v-if="cat.deviation >= 5" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/50 shadow-[0_0_10px_rgba(244,63,94,0.18)]">
                       🔴 +{{ cat.deviation.toFixed(1) }}% 減碼
                     </span>
-                    <span v-else-if="cat.deviation <= -5" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700 border border-blue-200">
+                    <span v-else-if="cat.deviation <= -5" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/50 shadow-[0_0_10px_rgba(56,189,248,0.18)]">
                       🔵 {{ cat.deviation.toFixed(1) }}% 加碼
                     </span>
-                    <span v-else class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span v-else class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/40">
                       🟢 {{ cat.deviation >= 0 ? '+' : '' }}{{ cat.deviation.toFixed(1) }}%
                     </span>
                   </td>
@@ -398,51 +701,7 @@
         </div>
       </div>
 
-      <!-- 下方雙圖表：個股分佈 & 歷史走勢 -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-          <div class="mb-4">
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🥧 個股 / 標的持股市值比例</h3>
-            <p class="text-xs text-slate-500 mt-0.5">自動合併「自主券商庫存」與「員工信託 (ESOP)」</p>
-          </div>
-          <div class="h-64 sm:h-72 w-full flex justify-center items-center relative">
-            <canvas id="allocationChart"></canvas>
-            <div v-if="Object.keys(combinedAllocationData).length === 0" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
-              尚無持股資料
-            </div>
-          </div>
-        </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-          <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-            <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📈 資產與負債歷史走勢</h3>
-              <p class="text-xs text-slate-500 mt-0.5">每月記錄一次淨資產快照</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button @click="confirmClearHistory" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">清空</button>
-              <button @click="recordHistory" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm cursor-pointer">📸 記錄快照</button>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-3 mb-3 text-xs font-bold">
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-emerald-700">
-              <input type="checkbox" v-model="historyLines.netWorth" @change="updateOverviewCharts" class="rounded accent-emerald-600" /> 淨資產
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-blue-700">
-              <input type="checkbox" v-model="historyLines.totalAssets" @change="updateOverviewCharts" class="rounded accent-blue-600" /> 總資產
-            </label>
-            <label class="inline-flex items-center gap-1.5 cursor-pointer text-rose-600">
-              <input type="checkbox" v-model="historyLines.totalLiabilities" @change="updateOverviewCharts" class="rounded accent-rose-600" /> 總負債
-            </label>
-          </div>
-          <div class="h-60 w-full relative">
-            <canvas id="historyChart"></canvas>
-            <div v-if="history.length === 0" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400">
-              點擊「記錄快照」開始追蹤曲線
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ========================================================================= -->
@@ -586,23 +845,23 @@
       </div>
 
       <!-- 員工信託認股 (ESOP) -->
-      <div class="bg-white rounded-2xl shadow-sm border border-amber-200/80 p-5 sm:p-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
         <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
           <div>
-            <h3 class="text-lg sm:text-xl font-extrabold text-amber-900">🏢 員工信託認股 (ESOP)</h3>
-            <p class="text-xs text-amber-700/80 mt-0.5 tabular-nums">
-              信託總市值：<span class="font-bold text-amber-900">{{ formatCurrency(totalEsopValue) }}</span>（2023/03 入職，滿 6 年於 2029/03 解鎖 100% 後按 30/30/40 投入美股）
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">🏢 員工信託認股 (ESOP)</h3>
+            <p class="text-xs text-slate-500 mt-0.5 tabular-nums">
+              信託總市值：<span class="font-bold text-indigo-600">{{ formatCurrency(totalEsopValue) }}</span>（2023/03 入職，滿 6 年於 2029/03 解鎖 100% 後按 30/30/40 投入美股）
             </p>
           </div>
           <button @click="showAddEsopForm = !showAddEsopForm"
                   class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer"
-                  :class="showAddEsopForm ? 'bg-slate-200 text-slate-700' : 'bg-amber-600 text-white hover:bg-amber-700'">
+                  :class="showAddEsopForm ? 'bg-slate-200 text-slate-700' : 'bg-indigo-600 text-white hover:bg-indigo-700'">
             {{ showAddEsopForm ? '✕ 收合表單' : '➕ 新增認股' }}
           </button>
         </div>
 
         <form v-if="showAddEsopForm" @submit.prevent="addEsop"
-              class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-6 bg-amber-50/70 p-4 rounded-xl border border-amber-100 items-end relative z-20">
+              class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-6 bg-indigo-50/70 p-4 rounded-xl border border-indigo-100 items-end relative z-20">
           <div class="flex flex-col relative col-span-2">
             <label class="text-xs font-bold text-slate-700 mb-1">標的代號 / 名稱</label>
             <input type="text" v-model="newEsop.ticker" @focus="showEsopDropdown = true" @input="showEsopDropdown = true"
@@ -612,9 +871,9 @@
             <ul v-if="showEsopDropdown && filteredEsopSuggestions.length > 0"
                 class="absolute top-[100%] left-0 mt-1 w-full sm:w-80 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto z-40 divide-y divide-slate-100">
               <li v-for="res in filteredEsopSuggestions" :key="'esop-'+res.symbol" @click="selectEsopStock(res)"
-                  class="p-2.5 hover:bg-amber-50 cursor-pointer flex justify-between items-center">
+                  class="p-2.5 hover:bg-indigo-50 cursor-pointer flex justify-between items-center">
                 <div>
-                  <div class="font-bold text-amber-800 text-sm">{{ res.displaySymbol }}</div>
+                  <div class="font-bold text-indigo-800 text-sm">{{ res.displaySymbol }}</div>
                   <div class="text-xs text-slate-500">{{ res.name }}</div>
                 </div>
               </li>
@@ -659,9 +918,9 @@
               <tr><td colspan="7" class="p-8 text-center text-slate-400">目前尚無員工信託紀錄。</td></tr>
             </tbody>
             <tbody v-for="(group, ticker) in groupedEsopStocks" :key="'esop-'+ticker" class="tabular-nums">
-              <tr class="border-b border-slate-200 font-bold bg-white hover:bg-amber-50/40 transition cursor-pointer" @click="toggleGroup(ticker+'_esop')">
+              <tr class="border-b border-slate-200 font-bold bg-white hover:bg-indigo-50/40 transition cursor-pointer" @click="toggleGroup(ticker+'_esop')">
                 <td class="p-3 whitespace-nowrap">
-                  <div class="flex items-center text-amber-900">
+                  <div class="flex items-center text-indigo-900">
                     <span class="mr-2 w-4 inline-block text-center text-[10px] text-slate-400">{{ expandedGroups[ticker+'_esop'] ? '▼' : '▶' }}</span>
                     <span>{{ displayTicker(ticker) }}</span>
                     <span class="ml-2 text-[10px] text-white px-1.5 py-0.5 rounded font-bold" :class="group.currency === 'TWD' ? 'bg-blue-500' : 'bg-purple-500'">{{ group.currency }}</span>
@@ -674,7 +933,7 @@
                   <span class="text-emerald-600">{{ formatNumber(marketPrices[ticker] || 0) }}</span>
                 </td>
                 <td class="p-3 text-right text-slate-600">{{ formatCurrency(group.twdTotalCost) }}</td>
-                <td class="p-3 text-right text-amber-900">{{ formatCurrency(group.twdCurrentValue) }}</td>
+                <td class="p-3 text-right text-slate-900">{{ formatCurrency(group.twdCurrentValue) }}</td>
                 <td class="p-3 text-right" :class="group.roi >= 0 ? 'text-rose-500' : 'text-emerald-600'">
                   <div>{{ group.twdUnrealized >= 0 ? '+' : '' }}{{ formatCurrency(group.twdUnrealized) }}</div>
                   <div class="text-xs font-semibold">({{ group.roi >= 0 ? '+' : '' }}{{ group.roi.toFixed(2) }}%)</div>
@@ -684,7 +943,7 @@
                 </td>
               </tr>
               <template v-if="expandedGroups[ticker+'_esop']">
-                <tr v-for="(lot, index) in group.lots" :key="'esop-lot-'+ticker+'-'+index" class="bg-amber-50/40 border-b border-amber-100 text-xs text-slate-600">
+                <tr v-for="(lot, index) in group.lots" :key="'esop-lot-'+ticker+'-'+index" class="bg-slate-50/80 border-b border-slate-100 text-xs text-slate-600">
                   <td class="p-2.5 pl-10">↳ 認股紀錄 #{{ index + 1 }}</td>
                   <td class="p-2.5 text-right">{{ formatShares(lot.shares) }}</td>
                   <td class="p-2.5 text-right">成本：{{ formatNumber(lot.costPrice) }}</td>
@@ -694,7 +953,7 @@
                     {{ lot.costPrice > 0 ? (((marketPrices[ticker] || 0) - lot.costPrice) / lot.costPrice * 100).toFixed(2) : '0.00' }}%
                   </td>
                   <td class="p-2.5 text-center space-x-2 whitespace-nowrap">
-                    <button @click="openEditLotModal('esop', ticker, index, lot)" class="text-amber-700 hover:text-amber-900 font-bold cursor-pointer">編輯</button>
+                    <button @click="openEditLotModal('esop', ticker, index, lot)" class="text-amber-700 hover:text-slate-900 font-bold cursor-pointer">編輯</button>
                     <button @click="removeEsopLot(ticker, index)" class="text-slate-400 hover:text-rose-600 font-bold cursor-pointer">刪除</button>
                   </td>
                 </tr>
@@ -1004,8 +1263,8 @@
           </button>
         </div>
 
-        <!-- 整戶維持率橫幅 (對齊 SOP 風險色階) -->
-        <div class="bg-gradient-to-r from-slate-50 via-rose-50/50 to-amber-50/60 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- 整戶維持率橫幅 (深色科技高對比版) -->
+        <div class="maintenance-banner rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <h4 class="text-base font-extrabold text-slate-900">📊 券商整戶維持率</h4>
@@ -1730,6 +1989,7 @@
     let chartCategory = null;
     let chartAllocation = null;
     let chartHistory = null;
+    let chartDailyStock = null;
     let chartCashflow = null;
     let chartStageAlloc = null;
     let chartCompounding = null;
@@ -1921,6 +2181,9 @@
           pledges: [],
           loans: [],
           history: [],
+          dailyStockHistory: [],
+          perfScope: 'all_stocks',
+          selectedPerfRange: '1D',
           targetRatios: { taiwan_core: 50, us_large: 15, global_value: 15, satellite: 20 },
 
           // 擴充 SOP v1.1 狀態
@@ -2119,6 +2382,71 @@
           return Math.max(0, 90 - diffDays(this.cooldownStartDate));
         },
 
+        // TradingView 風格多時段漲跌幅計算
+        perfBaseValue() {
+          return this.perfScope === 'invest_only'
+            ? this.totalStockValue
+            : (this.totalStockValue + this.totalEsopValue);
+        },
+        periodPerformance() {
+          const curr = this.perfBaseValue;
+          const field = this.perfScope === 'invest_only' ? 'investStockValue' : 'allStockValue';
+          const list = [...this.dailyStockHistory]
+            .filter(item => item && item.date && Number(item[field]) > 0)
+            .sort((a, b) => a.date.localeCompare(b.date));
+
+          const todayStr = getTodayStr();
+          const now = new Date();
+          const yearStartStr = `${now.getFullYear()}-01-01`;
+
+          const getOffsetDateStr = (daysBack) => {
+            const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysBack);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          };
+
+          const findRefOnOrBefore = (targetDateStr) => {
+            if (list.length === 0) return null;
+            let candidate = null;
+            for (let i = 0; i < list.length; i++) {
+              if (list[i].date <= targetDateStr) candidate = list[i];
+              else break;
+            }
+            return candidate || list[0];
+          };
+
+          const ranges = [
+            { key: '1D', label: '1天', getRef: () => {
+              const prev = list.filter(x => x.date < todayStr);
+              return prev.length > 0 ? prev[prev.length - 1] : null;
+            }},
+            { key: '5D', label: '5天', getRef: () => findRefOnOrBefore(getOffsetDateStr(5)) },
+            { key: '1M', label: '1月', getRef: () => findRefOnOrBefore(getOffsetDateStr(30)) },
+            { key: '3M', label: '3月', getRef: () => findRefOnOrBefore(getOffsetDateStr(90)) },
+            { key: '6M', label: '6月', getRef: () => findRefOnOrBefore(getOffsetDateStr(180)) },
+            { key: 'YTD', label: '今年迄今為止', getRef: () => findRefOnOrBefore(yearStartStr) },
+            { key: '1Y', label: '1年', getRef: () => findRefOnOrBefore(getOffsetDateStr(365)) },
+            { key: '5Y', label: '5年', getRef: () => findRefOnOrBefore(getOffsetDateStr(365 * 5)) },
+            { key: 'ALL', label: '所有時間', getRef: () => (list.length > 0 ? list[0] : null) }
+          ];
+
+          return ranges.map(r => {
+            const ref = r.getRef();
+            if (!ref || curr <= 0) {
+              return { key: r.key, label: r.label, pct: null, refVal: null, diffVal: null, refDate: '尚無歷史點位' };
+            }
+            const refVal = Number(ref[field]) || 0;
+            if (refVal <= 0) {
+              return { key: r.key, label: r.label, pct: null, refVal: null, diffVal: null, refDate: ref.date };
+            }
+            const diffVal = curr - refVal;
+            const pct = (diffVal / refVal) * 100;
+            return { key: r.key, label: r.label, pct, refVal, diffVal, refDate: ref.date };
+          });
+        },
+        activePerfDetail() {
+          return this.periodPerformance.find(p => p.key === this.selectedPerfRange) || this.periodPerformance[0];
+        },
+
         // Tab 3: 建倉進度與三水庫 (215 萬總建倉 / 剩餘 187.3 萬)
         buildStepCompleted() { return BUILD_SCHEDULE.filter(i => this.buildChecklist[i.id]).length; },
         buildStepPct() { return Math.round((this.buildStepCompleted / BUILD_SCHEDULE.length) * 100); },
@@ -2311,13 +2639,15 @@
         cfBonusEstimate() { this.updateCashflowChart(); },
         cfFixedExpense() { this.updateCashflowChart(); },
         useTaxInstallment() { this.saveToStorage(); this.updateCashflowChart(); },
-        privacyMode() { this.updateOverviewCharts(); },
+        privacyMode() { this.updateOverviewCharts(); this.updateDailyStockChart(); },
         sim: { deep: true, handler() { this.updateStrategyCharts(); } }
       },
       mounted() {
         this.loadGistConfig();
         this.loadFromStorage();
         this.$nextTick(() => {
+          this.autoCheckMonthEndSnapshot();
+          this.recordDailyStockSnapshot(false);
           this.initAllCharts();
         });
         if (this.githubToken && this.gistAutoSync) {
@@ -2340,8 +2670,9 @@
           this.activeTab = id;
           window.scrollTo({ top: 0, behavior: 'smooth' });
           this.$nextTick(() => {
+            [chartDailyStock, chartAllocation, chartHistory].forEach(c => c && c.resize());
             if (id === 'overview') {
-              [chartCategory, chartAllocation, chartHistory].forEach(c => c && c.resize());
+              if (chartCategory) chartCategory.resize();
               this.updateOverviewCharts();
             } else if (id === 'plan') {
               if (chartCashflow) chartCashflow.resize();
@@ -2650,15 +2981,74 @@
           this.showToast('已載入 v1.1 基準資產與負債配置');
         },
 
-        // 歷史快照與雲端報價
-        recordHistory() {
+        // 每月底自動記錄資產負債快照 + 每日持股總市值自動記錄
+        autoCheckMonthEndSnapshot() {
+          if (this.totalAssets <= 0) return;
+          const now = new Date();
+          const year = now.getFullYear();
+          const month = now.getMonth() + 1;
+          const today = now.getDate();
+          const lastDayOfCurrMonth = new Date(year, month, 0).getDate();
+          const currMonthLabel = `${year}-${String(month).padStart(2, '0')}`;
+
+          // 1. 若上個月尚未有紀錄，自動補記上個月月底結算快照（使用當下已知最新帳務結算上月）
+          const prevDate = new Date(year, now.getMonth() - 1, 1);
+          const prevMonthLabel = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+          if (this.history.length > 0 && !this.history.some(h => h.label === prevMonthLabel)) {
+            this.recordHistory(false, prevMonthLabel);
+          }
+
+          // 2. 若今天為當月最後一天（月底），自動寫入/更新當月月底快照
+          if (today === lastDayOfCurrMonth) {
+            this.recordHistory(false, currMonthLabel);
+          }
+        },
+        recordHistory(manual = true, customLabel = null) {
           const d = new Date();
-          const label = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-          const snap = { label, value: Math.round(this.netWorth), netWorth: Math.round(this.netWorth), totalAssets: Math.round(this.totalAssets), totalLiabilities: Math.round(this.totalLiabilities) };
-          const last = this.history[this.history.length - 1];
-          if (last && last.label === label) Object.assign(last, snap);
-          else this.history.push(snap);
-          this.showToast(`已記錄 ${label} 資產快照`);
+          const label = customLabel || `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          const snap = {
+            label,
+            value: Math.round(this.netWorth),
+            netWorth: Math.round(this.netWorth),
+            totalAssets: Math.round(this.totalAssets),
+            totalLiabilities: Math.round(this.totalLiabilities),
+            autoRecorded: !manual
+          };
+          const idx = this.history.findIndex(h => h.label === label);
+          if (idx !== -1) Object.assign(this.history[idx], snap);
+          else {
+            this.history.push(snap);
+            this.history.sort((a, b) => a.label.localeCompare(b.label));
+          }
+          this.saveToStorage();
+          this.updateOverviewCharts();
+          if (manual) this.showToast(`已更新 ${label} 月底資產與負債快照`);
+        },
+        recordDailyStockSnapshot(manual = false) {
+          const allVal = Math.round(this.totalStockValue + this.totalEsopValue);
+          const invVal = Math.round(this.totalStockValue);
+          if (allVal <= 0 && invVal <= 0) return;
+
+          const todayStr = getTodayStr();
+          const snap = {
+            date: todayStr,
+            allStockValue: allVal,
+            investStockValue: invVal
+          };
+          const idx = this.dailyStockHistory.findIndex(item => item.date === todayStr);
+          if (idx !== -1) {
+            Object.assign(this.dailyStockHistory[idx], snap);
+          } else {
+            this.dailyStockHistory.push(snap);
+            this.dailyStockHistory.sort((a, b) => a.date.localeCompare(b.date));
+            // 最多保留近 5 年 (約 1850 筆) 每日紀錄，避免檔案過大
+            if (this.dailyStockHistory.length > 1850) {
+              this.dailyStockHistory = this.dailyStockHistory.slice(-1850);
+            }
+          }
+          this.saveToStorage();
+          this.updateDailyStockChart();
+          if (manual) this.showToast(`已更新今日 (${todayStr}) 持股總市值點位`);
         },
         confirmClearHistory() {
           this.openConfirm('清空歷史走勢', '確定清空所有歷史快照？（不影響現有持股與負債）', () => { this.history = []; this.syncState(); });
@@ -2679,6 +3069,8 @@
             }
             const n = new Date();
             this.lastUpdated = `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}:${String(n.getSeconds()).padStart(2, '0')}`;
+            this.recordDailyStockSnapshot(false);
+            this.autoCheckMonthEndSnapshot();
             this.showToast('雲端報價與匯率已同步');
           } catch (e) {
             this.lastUpdated = '更新失敗，請檢查 API';
@@ -2689,14 +3081,14 @@
         },
 
         // 本機儲存與 JSON 備份/還原 (自動偵測並升級 v1.0 舊資料至 v1.1)
-        syncState() { this.saveToStorage(); this.updateOverviewCharts(); },
+        syncState() { this.saveToStorage(); this.updateOverviewCharts(); this.updateDailyStockChart(); },
         buildPayload() {
           return {
             sopVersion: '1.2',
             updatedAt: Date.now(),
             totalCash: this.totalCash, reserveCash: this.reserveCash, usdRate: this.usdRate,
             targetRatios: this.targetRatios, googleApiUrl: this.googleApiUrl, marketPrices: this.marketPrices,
-            stocks: this.stocks, esopStocks: this.esopStocks, pledges: this.pledges, loans: this.loans, history: this.history,
+            stocks: this.stocks, esopStocks: this.esopStocks, pledges: this.pledges, loans: this.loans, history: this.history, dailyStockHistory: this.dailyStockHistory,
             lastBackupDate: this.lastBackupDate, buildChecklist: this.buildChecklist,
             cashflowBaseMonth: this.cashflowBaseMonth, cashflowStartCash: this.cashflowStartCash,
             useTaxInstallment: this.useTaxInstallment, cashflowRowsCustom: this.cashflowRowsCustom,
@@ -2725,6 +3117,7 @@
           this.pledges = Array.isArray(d.pledges) ? d.pledges.map(p => ({ ...p, baseInterest: Number(p.baseInterest) || 0, rateHistory: Array.isArray(p.rateHistory) ? p.rateHistory : [] })) : [];
           this.loans = Array.isArray(d.loans) ? d.loans : [];
           this.history = Array.isArray(d.history) ? d.history : [];
+          this.dailyStockHistory = Array.isArray(d.dailyStockHistory) ? d.dailyStockHistory : [];
           if (d.lastBackupDate) this.lastBackupDate = d.lastBackupDate;
           if (d.buildChecklist) this.buildChecklist = { b0: true, ...d.buildChecklist };
 
@@ -2978,26 +3371,68 @@
 
         // ==================== Chart.js 初始化與更新 ====================
         initAllCharts() {
+          Chart.defaults.color = '#94a3b8';
+          Chart.defaults.borderColor = 'rgba(51, 65, 85, 0.45)';
+          const darkGrid = { color: 'rgba(16, 185, 129, 0.08)' };
+          const darkLegend = { color: '#cbd5e1', boxWidth: 10, font: { size: 11, weight: '600' } };
           const fmt = (ctx) => `${ctx.label || ctx.dataset.label}: ${this.privacyMode ? '****' : this.formatCurrency(ctx.parsed?.y ?? ctx.parsed)}`;
+
           const ctxCat = document.getElementById('categoryAllocationChart');
-          if (ctxCat) chartCategory = new Chart(ctxCat, { type: 'doughnut', data: { labels: [], datasets: [{ data: [], backgroundColor: ['#3b82f6', '#0ea5e9', '#8b5cf6', '#f59e0b', '#94a3b8'], borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { label: fmt } } } } });
+          if (ctxCat) chartCategory = new Chart(ctxCat, { type: 'doughnut', data: { labels: [], datasets: [{ data: [], backgroundColor: ['#10b981', '#06b6d4', '#8b5cf6', '#f59e0b', '#64748b'], borderWidth: 2, borderColor: '#0b1210' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: darkLegend }, tooltip: { callbacks: { label: fmt } } } } });
 
           const ctxAlloc = document.getElementById('allocationChart');
-          if (ctxAlloc) chartAllocation = new Chart(ctxAlloc, { type: 'doughnut', data: { labels: [], datasets: [{ data: [], backgroundColor: CHART_PALETTE, borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { label: fmt } } } } });
+          if (ctxAlloc) chartAllocation = new Chart(ctxAlloc, { type: 'doughnut', data: { labels: [], datasets: [{ data: [], backgroundColor: CHART_PALETTE, borderWidth: 2, borderColor: '#0b1210' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: window.innerWidth >= 640 ? 'right' : 'bottom', labels: { ...darkLegend, padding: 14, font: { size: 12, weight: '600' } } }, tooltip: { callbacks: { label: fmt } } } } });
 
           const ctxHist = document.getElementById('historyChart');
-          if (ctxHist) chartHistory = new Chart(ctxHist, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: fmt } } }, scales: { y: { ticks: { callback: (v) => this.privacyMode ? '****' : new Intl.NumberFormat('zh-TW', { notation: 'compact' }).format(v) }, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } } } });
+          if (ctxHist) chartHistory = new Chart(ctxHist, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: fmt } } }, scales: { y: { ticks: { callback: (v) => this.privacyMode ? '****' : new Intl.NumberFormat('zh-TW', { notation: 'compact' }).format(v) }, grid: darkGrid }, x: { grid: { display: false } } } } });
+
+          const ctxDaily = document.getElementById('dailyStockChart');
+          if (ctxDaily) chartDailyStock = new Chart(ctxDaily, {
+            type: 'line',
+            data: { labels: [], datasets: [] },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: {
+                legend: { position: 'top', align: 'end', labels: darkLegend },
+                tooltip: {
+                  backgroundColor: 'rgba(6, 13, 11, 0.95)',
+                  borderColor: 'rgba(16, 185, 129, 0.5)',
+                  borderWidth: 1,
+                  padding: 12,
+                  titleFont: { size: 12, weight: 'bold' },
+                  bodyFont: { size: 12 },
+                  callbacks: {
+                    title: (items) => items.length ? `📅 日期：${items[0].label}` : '',
+                    label: (ctx) => `${ctx.dataset.label}: ${this.privacyMode ? '****' : this.formatCurrency(ctx.parsed.y)}`
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  ticks: { callback: (v) => this.privacyMode ? '****' : new Intl.NumberFormat('zh-TW', { notation: 'compact' }).format(v) },
+                  grid: darkGrid
+                },
+                x: {
+                  ticks: { maxTicksLimit: 10, font: { size: 11 } },
+                  grid: { display: false }
+                }
+              }
+            }
+          });
 
           const ctxCf = document.getElementById('cashflowChart');
-          if (ctxCf) chartCashflow = new Chart(ctxCf, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } } }, scales: { y: { ticks: { callback: (v) => `${v}萬` }, grid: { color: '#e2e8f0' } }, x: { grid: { display: false } } } } });
+          if (ctxCf) chartCashflow = new Chart(ctxCf, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top', labels: darkLegend } }, scales: { y: { ticks: { callback: (v) => `${v}萬` }, grid: darkGrid }, x: { grid: { display: false } } } } });
 
           const ctxStg = document.getElementById('stageAllocChart');
-          if (ctxStg) chartStageAlloc = new Chart(ctxStg, { type: 'doughnut', data: { labels: ['0050', 'VOO', 'QQQM', 'SMH'], datasets: [{ data: [], backgroundColor: ['#3b82f6', '#0ea5e9', '#8b5cf6', '#f59e0b'], borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } } });
+          if (ctxStg) chartStageAlloc = new Chart(ctxStg, { type: 'doughnut', data: { labels: ['0050', 'VOO', 'QQQM', 'SMH'], datasets: [{ data: [], backgroundColor: ['#10b981', '#06b6d4', '#8b5cf6', '#f59e0b'], borderWidth: 2, borderColor: '#0b1210' }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: darkLegend } } } });
 
           const ctxComp = document.getElementById('compoundingChart');
-          if (ctxComp) chartCompounding = new Chart(ctxComp, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top', labels: { boxWidth: 8, usePointStyle: true, font: { size: 11 } } } }, scales: { y: { beginAtZero: true, ticks: { callback: (v) => v >= 10000 ? (v / 10000).toFixed(1) + '億' : v + '萬' }, grid: { color: '#e2e8f0' } }, x: { grid: { display: false } } } } });
+          if (ctxComp) chartCompounding = new Chart(ctxComp, { type: 'line', data: { labels: [], datasets: [] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top', labels: { ...darkLegend, boxWidth: 8, usePointStyle: true } } }, scales: { y: { beginAtZero: true, ticks: { callback: (v) => v >= 10000 ? (v / 10000).toFixed(1) + '億' : v + '萬' }, grid: darkGrid }, x: { grid: { display: false } } } } });
 
           this.updateOverviewCharts();
+          this.updateDailyStockChart();
           this.updateCashflowChart();
           this.updateStrategyCharts();
         },
@@ -3028,6 +3463,36 @@
             chartHistory.update();
           }
         },
+        updateDailyStockChart() {
+          if (!chartDailyStock) return;
+          const sorted = [...this.dailyStockHistory].sort((a, b) => a.date.localeCompare(b.date));
+          chartDailyStock.data.labels = sorted.map(d => d.date);
+          chartDailyStock.data.datasets = [
+            {
+              label: '全部持股總市值 (含信託)',
+              data: sorted.map(d => d.allStockValue),
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.14)',
+              fill: true,
+              borderWidth: 2.5,
+              pointBackgroundColor: '#34d399',
+              pointRadius: sorted.length <= 30 ? 3.5 : 1.5,
+              pointHoverRadius: 6,
+              tension: 0.2
+            },
+            {
+              label: '自主投資組合市值',
+              data: sorted.map(d => d.investStockValue),
+              borderColor: '#38bdf8',
+              borderDash: [4, 3],
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0.2
+            }
+          ];
+          chartDailyStock.update();
+        },
         updateCashflowChart() {
           if (!chartCashflow) return;
           const activeRows = this.computedCashflow.filter(r => !r.isPast);
@@ -3035,7 +3500,7 @@
           const resWan = Number(((Number(this.reserveCash) || 0) / 10000).toFixed(1));
           chartCashflow.data.labels = labels;
           chartCashflow.data.datasets = [
-            { label: '月底帳上現金 (萬)', data: activeRows.map(r => Number(r.endingCash.toFixed(1))), borderColor: '#0f172a', backgroundColor: 'rgba(15,23,42,0.08)', fill: true, tension: 0.25, borderWidth: 2.5, pointRadius: 4 },
+            { label: '月底帳上現金 (萬)', data: activeRows.map(r => Number(r.endingCash.toFixed(1))), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.14)', fill: true, tension: 0.25, borderWidth: 2.5, pointRadius: 4 },
             { label: `生活預留線 (${resWan}萬)`, data: labels.map(() => resWan), borderColor: '#f59e0b', borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5 },
             { label: '0 萬底線', data: labels.map(() => 0), borderColor: '#f43f5e', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }
           ];
