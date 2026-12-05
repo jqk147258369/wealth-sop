@@ -45,8 +45,8 @@
     /* 避免 Vue 掛載前閃爍 */
     [v-cloak] { display: none; }
     /* iPhone 底部安全區域 (避開 Home Indicator 小白條) */
-    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
-    .safe-top { padding-top: env(safe-area-inset-top); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px) !important; }
+    .safe-top { padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem) !important; }
 
     /* ==================== 極致科技感黑曜石翠綠金融 UI (Obsidian Emerald Fintech Pro) ==================== */
     :root {
@@ -362,7 +362,7 @@
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 relative overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-teal-300 to-transparent"></div>
         <div class="flex justify-between items-start gap-1">
-          <h2 class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider">淨資產</h2>
+          <h2 class="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">淨資產</h2>
           <span class="bg-emerald-50 text-emerald-700 text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full font-bold whitespace-nowrap">
             負債 {{ totalAssets > 0 ? ((totalLiabilities / totalAssets) * 100).toFixed(1) : '0.0' }}%
           </span>
