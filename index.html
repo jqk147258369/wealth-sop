@@ -727,14 +727,48 @@
     <!-- TAB 2: 📁 持股與信託 -->
     <!-- ========================================================================= -->
     <section v-show="activeTab === 'holdings'" class="space-y-6">
+      <!-- 全部持股績效總覽（自主投資 ＋ 員工信託） -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📊 全部持股總覽（自主投資 ＋ 員工信託）</h3>
+          <span class="text-[11px] font-bold text-slate-400">以台幣即時匯率換算</span>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">總持股市值</div>
+            <div class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 truncate">{{ formatCurrency(allStocksValue) }}</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">總投入成本</div>
+            <div class="text-base sm:text-lg font-extrabold text-slate-700 mt-0.5 truncate">{{ formatCurrency(allStocksCost) }}</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">總未實現損益</div>
+            <div class="text-base sm:text-lg font-extrabold mt-0.5 truncate" :class="allStocksUnrealized >= 0 ? 'text-rose-500' : 'text-emerald-600'">
+              {{ allStocksUnrealized >= 0 ? '+' : '' }}{{ formatCurrency(allStocksUnrealized) }}
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">總報酬率</div>
+            <div class="text-base sm:text-lg font-extrabold mt-0.5 truncate" :class="allStocksRoi >= 0 ? 'text-rose-500' : 'text-emerald-600'">
+              {{ allStocksRoi >= 0 ? '+' : '' }}{{ allStocksRoi.toFixed(2) }}%
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 自主股票投資組合 -->
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
         <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
           <div>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">📁 自主股票投資組合</h3>
-            <p class="text-xs text-slate-500 mt-0.5 tabular-nums">
-              自主總市值：<span class="font-bold text-indigo-600">{{ formatCurrency(totalStockValue) }}</span>
-            </p>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1 tabular-nums">
+              <span>總市值：<strong class="text-indigo-600">{{ formatCurrency(totalStockValue) }}</strong></span>
+              <span class="text-slate-600">|</span>
+              <span>總成本：<strong class="text-slate-800">{{ formatCurrency(totalStockCost) }}</strong></span>
+              <span class="text-slate-600">|</span>
+              <span>損益：<strong :class="totalStockUnrealized >= 0 ? 'text-rose-500' : 'text-emerald-600'">{{ totalStockUnrealized >= 0 ? '+' : '' }}{{ formatCurrency(totalStockUnrealized) }} ({{ totalStockRoi >= 0 ? '+' : '' }}{{ totalStockRoi.toFixed(2) }}%)</strong></span>
+            </div>
           </div>
           <button @click="showAddStockForm = !showAddStockForm"
                   class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer"
@@ -868,9 +902,14 @@
         <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
           <div>
             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">🏢 員工信託認股 (ESOP)</h3>
-            <p class="text-xs text-slate-500 mt-0.5 tabular-nums">
-              信託總市值：<span class="font-bold text-indigo-600">{{ formatCurrency(totalEsopValue) }}</span>（2023/03 入職，滿 6 年於 2029/03 解鎖 100% 後按 30/30/40 投入美股）
-            </p>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 mt-1 tabular-nums">
+              <span>總市值：<strong class="text-indigo-600">{{ formatCurrency(totalEsopValue) }}</strong></span>
+              <span class="text-slate-600">|</span>
+              <span>總成本：<strong class="text-slate-800">{{ formatCurrency(totalEsopCost) }}</strong></span>
+              <span class="text-slate-600">|</span>
+              <span>損益：<strong :class="totalEsopUnrealized >= 0 ? 'text-rose-500' : 'text-emerald-600'">{{ totalEsopUnrealized >= 0 ? '+' : '' }}{{ formatCurrency(totalEsopUnrealized) }} ({{ totalEsopRoi >= 0 ? '+' : '' }}{{ totalEsopRoi.toFixed(2) }}%)</strong></span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-0.5">2023/03 入職，滿 6 年於 2029/03 解鎖 100% 後按 30/30/40 投入美股</p>
           </div>
           <button @click="showAddEsopForm = !showAddEsopForm"
                   class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer"
@@ -2325,7 +2364,17 @@
           return groups;
         },
         totalStockValue() { return Object.values(this.groupedStocks).reduce((s, g) => s + g.twdCurrentValue, 0); },
+        totalStockCost() { return Object.values(this.groupedStocks).reduce((s, g) => s + g.twdTotalCost, 0); },
+        totalStockUnrealized() { return this.totalStockValue - this.totalStockCost; },
+        totalStockRoi() { return this.totalStockCost > 0 ? (this.totalStockUnrealized / this.totalStockCost) * 100 : 0; },
         totalEsopValue() { return Object.values(this.groupedEsopStocks).reduce((s, g) => s + g.twdCurrentValue, 0); },
+        totalEsopCost() { return Object.values(this.groupedEsopStocks).reduce((s, g) => s + g.twdTotalCost, 0); },
+        totalEsopUnrealized() { return this.totalEsopValue - this.totalEsopCost; },
+        totalEsopRoi() { return this.totalEsopCost > 0 ? (this.totalEsopUnrealized / this.totalEsopCost) * 100 : 0; },
+        allStocksValue() { return this.totalStockValue + this.totalEsopValue; },
+        allStocksCost() { return this.totalStockCost + this.totalEsopCost; },
+        allStocksUnrealized() { return this.allStocksValue - this.allStocksCost; },
+        allStocksRoi() { return this.allStocksCost > 0 ? (this.allStocksUnrealized / this.allStocksCost) * 100 : 0; },
         totalInvestableAssets() { return this.totalStockValue + this.investCash; },
         totalAssets() { return (Number(this.totalCash) || 0) + this.totalStockValue + this.totalEsopValue; },
         combinedAllocationData() {
