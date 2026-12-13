@@ -282,17 +282,18 @@
           ☁️ {{ backupWarningText }}
         </span>
 
-        <!-- GitHub Private Gist 同步狀態徽章 -->
-        <span v-if="githubToken"
-              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border"
+        <!-- GitHub Private Gist 同步狀態按鈕（點擊可立即強制上傳） -->
+        <button v-if="githubToken" type="button" @click="pushToGist(false)" title="點擊立即上傳覆蓋 Gist"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer"
               :class="{
+                'bg-amber-50 text-amber-800 border-amber-200': gistPendingSync && gistSyncState !== 'syncing',
                 'bg-indigo-50 text-indigo-700 border-indigo-200': gistSyncState === 'syncing',
-                'bg-emerald-50 text-emerald-700 border-emerald-200': gistSyncState === 'synced',
-                'bg-rose-50 text-rose-700 border-rose-200': gistSyncState === 'error',
-                'bg-slate-100 text-slate-600 border-slate-200': gistSyncState === 'idle'
+                'bg-emerald-50 text-emerald-700 border-emerald-200': !gistPendingSync && gistSyncState === 'synced',
+                'bg-rose-50 text-rose-700 border-rose-200': !gistPendingSync && gistSyncState === 'error',
+                'bg-slate-100 text-slate-600 border-slate-200': !gistPendingSync && gistSyncState === 'idle'
               }">
-          {{ gistSyncState === 'syncing' ? '🔄 Gist 同步中...' : (gistSyncState === 'synced' ? '🐙 Gist 已同步' : (gistSyncState === 'error' ? '⚠️ Gist 失敗' : '🐙 Gist 待命')) }}
-        </span>
+          {{ gistSyncState === 'syncing' ? '🔄 Gist 同步中...' : (gistPendingSync ? '⏳ 準備上傳...' : (gistSyncState === 'synced' ? '🐙 Gist 已同步' : (gistSyncState === 'error' ? '⚠️ Gist 失敗' : '🐙 Gist 待命'))) }}
+        </button>
 
         <button @click="privacyMode = !privacyMode"
                 class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition shadow-sm cursor-pointer"
@@ -1881,7 +1882,7 @@
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">🐙 GitHub Private Gist（私人 Gist）自動覆蓋同步</h3>
             <p class="text-xs text-slate-500 mt-0.5">
-              資料僅存於你個人的私人 Gist（<code class="bg-slate-100 px-1.5 py-0.5 rounded">wealth_sop_latest_backup.json</code>），每次修改 2.5 秒後自動單檔覆蓋，電腦與 iPhone 開啟即同步。
+              資料僅存於你個人的私人 Gist（<code class="bg-slate-100 px-1.5 py-0.5 rounded">wealth_sop_latest_backup.json</code>），每次修改 0.8 秒後自動單檔覆蓋（關閉視窗時也會強制背景送出），電腦與 iPhone 開啟即同步。
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -2229,6 +2230,7 @@
           githubGistId: '',
           gistAutoSync: true,
           gistSyncState: 'idle',
+          gistPendingSync: false,
           gistLastSyncTime: '',
           gistErrorMsg: '',
           showGithubToken: false,
@@ -2723,6 +2725,8 @@
         }
         document.addEventListener('visibilitychange', this.handleAppVisibility);
         window.addEventListener('pageshow', this.handleAppVisibility);
+        window.addEventListener('pagehide', this.flushPendingGistSync);
+        window.addEventListener('beforeunload', this.handleBeforeUnload);
         if (this.googleApiUrl) {
           this.fetchStockPrices();
           autoUpdateTimer = setInterval(() => this.fetchStockPrices(), 300000);
@@ -2732,6 +2736,8 @@
         if (autoUpdateTimer) clearInterval(autoUpdateTimer);
         document.removeEventListener('visibilitychange', this.handleAppVisibility);
         window.removeEventListener('pageshow', this.handleAppVisibility);
+        window.removeEventListener('pagehide', this.flushPendingGistSync);
+        window.removeEventListener('beforeunload', this.handleBeforeUnload);
       },
       methods: {
         switchTab(id) {
@@ -3298,16 +3304,35 @@
           }
         },
         handleAppVisibility() {
-          if (document.visibilityState === 'visible' && this.githubToken && this.gistAutoSync && this.gistSyncState !== 'syncing') {
+          if (document.visibilityState === 'hidden') {
+            this.flushPendingGistSync();
+          } else if (document.visibilityState === 'visible' && this.githubToken && this.gistAutoSync && this.gistSyncState !== 'syncing' && !this.gistPendingSync) {
             this.pullFromGist(true);
           }
         },
+        handleBeforeUnload(e) {
+          if (this.gistPendingSync || this.gistSyncState === 'syncing') {
+            this.flushPendingGistSync();
+            e.preventDefault();
+            e.returnValue = '';
+          }
+        },
+        flushPendingGistSync() {
+          if (!this.gistPendingSync || !this.githubToken || !this.gistAutoSync) return;
+          if (gistSyncTimer) {
+            clearTimeout(gistSyncTimer);
+            gistSyncTimer = null;
+          }
+          this.pushToGist(true, true);
+        },
         scheduleGistAutoSync() {
           if (this.isPullingGist || !this.githubToken || !this.gistAutoSync) return;
+          this.gistPendingSync = true;
           if (gistSyncTimer) clearTimeout(gistSyncTimer);
           gistSyncTimer = setTimeout(() => {
-            this.pushToGist(true);
-          }, 2500);
+            gistSyncTimer = null;
+            this.pushToGist(true, false);
+          }, 800);
         },
         async findExistingBackupGist() {
           const res = await fetch(`https://api.github.com/gists?per_page=30&_t=${Date.now()}`, {
@@ -3322,11 +3347,16 @@
           const found = list.find(g => g.files && g.files['wealth_sop_latest_backup.json']);
           return found ? found.id : '';
         },
-        async pushToGist(isAuto = false) {
+        async pushToGist(isAuto = false, useKeepalive = false) {
           if (!this.githubToken) {
             if (!isAuto) this.showToast('請先填入 GitHub Token', 'error');
             return;
           }
+          if (gistSyncTimer) {
+            clearTimeout(gistSyncTimer);
+            gistSyncTimer = null;
+          }
+          this.gistPendingSync = false;
           this.gistSyncState = 'syncing';
           this.gistErrorMsg = '';
           try {
@@ -3345,6 +3375,7 @@
             const res = await fetch(url, {
               method,
               cache: 'no-store',
+              keepalive: useKeepalive,
               headers: {
                 'Authorization': `Bearer ${this.githubToken}`,
                 'Accept': 'application/vnd.github+json',
